@@ -66,7 +66,7 @@
       list.forEach(function (item, i) { var s = Object.create(scope); s[as] = item; s.$index = i; kids(node, s, out); });
       return;
     }
-    var el = document.createElement(node.tagName);
+    var el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(node.tagName);
     for (var i = 0; i < node.attributes.length; i++) {
       var a = node.attributes[i], name = a.name, val = a.value;
       if (name.indexOf('hint-') === 0) continue;
