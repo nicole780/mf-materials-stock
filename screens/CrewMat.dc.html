@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Materials used</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:960px;background:#F4F3F1;color:#1F2430;display:flex;flex-direction:column;overflow:hidden">
+<header style="background:#B71C1C;color:#fff;padding:20px 16px">
+<div style="font-size:13px;opacity:.85">CU No. 1334647 · signing off today's docket</div>
+<h1 style="margin:2px 0 0;font-size:24px;font-weight:800">Materials used</h1>
+</header>
+<div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;color:#5B6170">Only record what went in the ground. Spares going back in the jeep don't need logging.</div>
+
+<section aria-label="Items used" style="background:#fff;border-radius:16px;padding:6px 14px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #EFECE8">
+<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">{{it.name}}</div><div style="font-size:12px;color:{{it.subCol}};font-weight:600">{{it.sub}}</div></div>
+<button type="button" onClick="{{it.minus}}" aria-label="Less" style="width:44px;height:44px;border-radius:12px;border:1px solid #E0DCD7;background:#fff;font:700 20px Inter,sans-serif;cursor:pointer">−</button>
+<span style="width:56px;text-align:center;font-size:18px;font-weight:800">{{it.qty}}</span>
+<button type="button" onClick="{{it.plus}}" aria-label="More" style="width:44px;height:44px;border-radius:12px;border:none;background:#B71C1C;color:#fff;font:700 20px Inter,sans-serif;cursor:pointer">+</button>
+</div>
+</sc-for>
+<button type="button" onClick="{{addExtra}}" style="width:100%;margin:12px 0;padding:12px;border-radius:12px;border:2px dashed #E0A3A3;background:#FDF6F6;color:#B71C1C;font:700 15px Inter,sans-serif;cursor:pointer">+ Add extra item not on the plan</button>
+</section>
+
+<section aria-label="Where poles came from" style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:15px;font-weight:700">Any poles not delivered?</div>
+<div style="font-size:13px;color:#5B6170">If you brought a pole on the digger, pick the depot it came from so stock stays right.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{depots}}" as="d" hint-placeholder-count="4"><button type="button" onClick="{{d.pick}}" style="padding:10px 14px;border-radius:999px;border:2px solid {{d.b}};background:{{d.bg}};font:600 14px Inter,sans-serif;color:#1F2430;cursor:pointer">{{d.label}}</button></sc-for>
+</div>
+</section>
+
+<button type="button" onClick="{{save}}" style="padding:16px;border-radius:12px;border:none;background:{{sBg}};color:#fff;font:800 17px Inter,sans-serif;cursor:pointer">{{sLabel}}</button>
+<div style="font-size:13px;color:#5B6170;text-align:center">{{saveNote}}</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { q: { pole: 2, stay: 1, earth: 0, copper: 40 }, extra: false, depot: 'All delivered', saved: false };
+  }
+  renderVals() {
+    const q = this.state.q;
+    const step = (k, by) => () => this.setState({ q: { ...q, [k]: Math.max(0, q[k] + by) }, saved: false });
+    const rows = [
+      { k: 'pole', name: 'Wood pole 10m Medium', sub: 'Plan: 2 on this visit', by: 1, unit: '' },
+      { k: 'stay', name: 'Stay', sub: 'Plan: 1 on this visit', by: 1, unit: '' },
+      { k: 'earth', name: 'Earth', sub: 'Plan: 0 on this visit', by: 1, unit: '' },
+      { k: 'copper', name: 'Copper', sub: 'In metres · goes in steps of 5 m', by: 5, unit: ' m' }
+    ];
+    if (this.state.extra) rows.push({ k: 'xstay', name: 'Extra stay', sub: 'Added on site · not on ESB design', by: 1, unit: '', extra: true });
+    const items = rows.map((r) => ({ name: r.name, sub: r.sub, subCol: r.extra ? '#B45309' : '#5B6170',
+      qty: (q[r.k] || 0) + r.unit, minus: step(r.k, -r.by), plus: step(r.k, r.by) }));
+    const depots = ['All delivered', 'Naas', 'Portlaoise', 'Finglas'].map((d) => { const on = this.state.depot === d;
+      return { label: d, b: on ? '#B71C1C' : '#E6E3DF', bg: on ? '#FDF6F6' : '#fff', pick: () => this.setState({ depot: d, saved: false }) }; });
+    return { items, depots,
+      addExtra: () => this.setState({ extra: true, q: { ...q, xstay: q.xstay || 1 }, saved: false }),
+      sBg: this.state.saved ? '#16A34A' : '#B71C1C', sLabel: this.state.saved ? 'Saved ✓' : 'Save materials',
+      saveNote: this.state.saved ? 'Stock updated. The office will book this out with ESB this week.' : 'Saving updates stock and adds this to the ESB book-out list.',
+      save: () => this.setState({ saved: true }) };
+  }
+}
+</script>
+</body>
+</html>

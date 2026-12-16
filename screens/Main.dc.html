@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock by depot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F4F3F1;color:#1F2430}
+a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#fff;font-size:15px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:700}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5B6170;text-align:left;padding:10px 14px;border-bottom:1px solid #E6E3DF;font-weight:700}
+.t td{padding:12px 14px;border-bottom:1px solid #EFECE8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:none}
+.t tbody th{text-transform:none;letter-spacing:0;color:#1F2430;font-weight:600;font-size:15px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh">
+<nav class="nav" aria-label="Main" style="flex:1 1 220px;max-width:250px;background:#E31B23;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="background:#fff;padding:22px 18px 26px"><div style="color:#C8102E;font-family:Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.01em">MARTIN FARRELL</div><div style="color:#C8102E;font-size:10px;letter-spacing:.14em;font-weight:700;margin-left:30px">CIVIL CONTRACTING LTD.</div></div>
+<div style="padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MAIN</div>
+<a href="Main.dc.html">Dashboard</a>
+<a href="Allocate.dc.html">Jobs</a>
+<a href="Allocate.dc.html">Planner</a>
+<a href="Main.dc.html">Entries</a>
+<a href="Main.dc.html">Weekly Dockets</a>
+<a href="Main.dc.html">Reports</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MATERIALS <span style="font-size:10px;background:#fff;color:#E31B23;border-radius:6px;padding:1px 6px;font-weight:700;letter-spacing:0">NEW</span></div>
+<a class="on" href="Main.dc.html">Stock</a>
+<a href="Allocate.dc.html">Allocate &amp; deliver</a>
+<a href="Esb.dc.html">Book out with ESB</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MANAGE</div>
+<a href="Main.dc.html">Employees</a>
+<a href="Main.dc.html">Settings</a>
+</div></nav>
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;max-width:1100px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><div style="font-size:14px;color:#5B6170">Live stock · replaces the Excel stock sheet</div><h1 style="margin:4px 0 0;font-size:30px;font-weight:800">Stock by depot</h1></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="Esb.dc.html" style="padding:10px 16px;border-radius:8px;background:#fff;border:1px solid #E31B23;color:#C8102E;font-weight:700;font-size:15px">{{toBook}} to book out with ESB</a><button type="button" onClick="{{openIn}}" style="padding:10px 16px;border-radius:8px;background:#A3191F;border:none;color:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">+ Record stock in</button></div>
+</div>
+
+<section aria-label="Totals" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:14px;color:#5B6170">Poles in yards</div><div style="font-size:30px;font-weight:800">{{totalPoles}}</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:14px;color:#5B6170">Left the yard this week</div><div style="font-size:30px;font-weight:800">94</div><div style="font-size:13px;color:#5B6170">12–25 a day</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px"><div style="font-size:14px;color:#5B6170">Copper in stock</div><div style="font-size:30px;font-weight:800">2,450 m</div></div>
+<div style="background:#fff;border-radius:12px;padding:16px;border-top:4px solid #E31B23"><div style="font-size:14px;color:#5B6170">Running low</div><div style="font-size:30px;font-weight:800;color:#B91C1C">2 types</div><div style="font-size:13px;color:#5B6170">Below 20 across all depots</div></div>
+</section>
+
+<sc-if value="{{showIn}}" hint-placeholder-val="{{false}}">
+<section aria-label="Record stock in" style="background:#fff;border-radius:12px;padding:18px 20px;border:2px solid #A3191F;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;flex:1 1 220px">Pole type<select onChange="{{setType}}" style="padding:10px 12px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif;background:#fff"><option value="0">Wood 9m Light</option><option value="1">Wood 10m Light</option><option value="2">Wood 10m Medium</option><option value="3">Wood 11m Medium</option><option value="4">Wood 12m Heavy</option><option value="5">Steel 12m</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;flex:1 1 160px">Depot<select onChange="{{setDepot}}" style="padding:10px 12px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif;background:#fff"><option value="0">Naas</option><option value="1">Portlaoise</option><option value="2">Finglas</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;flex:0 1 120px">Quantity<input value="100" readonly style="padding:10px 12px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif"></label>
+<button type="button" onClick="{{addIn}}" style="padding:11px 18px;border-radius:8px;border:none;background:#16A34A;color:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">Add to stock</button>
+<button type="button" onClick="{{closeIn}}" style="padding:11px 18px;border-radius:8px;border:1px solid #D9D4CE;background:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">Cancel</button>
+</section>
+</sc-if>
+
+<section aria-label="Poles by depot" style="background:#fff;border-radius:12px;overflow:hidden">
+<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Poles in yard</h2><span style="font-size:14px;opacity:.9">Delivered poles come off automatically when the driver taps Delivered</span></div>
+<div style="overflow-x:auto;padding:4px 8px">
+<table class="t" style="min-width:720px">
+<thead><tr><th scope="col" style="width:26%">Pole type</th><th scope="col" style="width:13%;text-align:right">Naas</th><th scope="col" style="width:13%;text-align:right">Portlaoise</th><th scope="col" style="width:13%;text-align:right">Finglas</th><th scope="col" style="width:13%;text-align:right">Total</th><th scope="col" style="width:22%">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Wood 9m Light</th><td style="text-align:right">{{a0}}</td><td style="text-align:right">{{b0}}</td><td style="text-align:right">{{c0}}</td><td style="text-align:right;font-weight:800">{{t0}}</td><td><span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{bg0}};color:{{fg0}}">{{st0}}</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Wood 10m Light</th><td style="text-align:right">{{a1}}</td><td style="text-align:right">{{b1}}</td><td style="text-align:right">{{c1}}</td><td style="text-align:right;font-weight:800">{{t1}}</td><td><span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{bg1}};color:{{fg1}}">{{st1}}</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Wood 10m Medium</th><td style="text-align:right">{{a2}}</td><td style="text-align:right">{{b2}}</td><td style="text-align:right">{{c2}}</td><td style="text-align:right;font-weight:800">{{t2}}</td><td><span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{bg2}};color:{{fg2}}">{{st2}}</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Wood 11m Medium</th><td style="text-align:right">{{a3}}</td><td style="text-align:right">{{b3}}</td><td style="text-align:right">{{c3}}</td><td style="text-align:right;font-weight:800">{{t3}}</td><td><span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{bg3}};color:{{fg3}}">{{st3}}</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Wood 12m Heavy</th><td style="text-align:right">{{a4}}</td><td style="text-align:right">{{b4}}</td><td style="text-align:right">{{c4}}</td><td style="text-align:right;font-weight:800">{{t4}}</td><td><span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{bg4}};color:{{fg4}}">{{st4}}</span></td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px">Steel 12m</th><td style="text-align:right">{{a5}}</td><td style="text-align:right">{{b5}}</td><td style="text-align:right">{{c5}}</td><td style="text-align:right;font-weight:800">{{t5}}</td><td><span style="padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:{{bg5}};color:{{fg5}}">{{st5}}</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-label="Recent movements" style="background:#fff;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:18px">Recent movements</h2>
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="4">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px;padding:8px 0;border-bottom:1px solid #EFECE8">
+<span style="flex:0 0 110px;color:#5B6170">{{m.when}}</span><span style="flex:1 1 300px;min-width:0">{{m.what}}</span><b style="flex:0 0 60px;text-align:right;color:{{m.col}}">{{m.qty}}</b>
+</div>
+</sc-for>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { stock: [[64,40,52],[38,22,30],[45,31,28],[12,4,2],[9,6,3],[5,0,2]], showIn: false, type: 0, depot: 0, added: [] };
+  }
+  renderVals() {
+    const v = {}; let total = 0;
+    const names = ['Wood 9m Light','Wood 10m Light','Wood 10m Medium','Wood 11m Medium','Wood 12m Heavy','Steel 12m'];
+    this.state.stock.forEach((r, i) => {
+      const t = r[0] + r[1] + r[2]; total += t;
+      v['a'+i] = r[0]; v['b'+i] = r[1]; v['c'+i] = r[2]; v['t'+i] = t;
+      const low = t < 20, zero = r.some((x) => x === 0);
+      v['st'+i] = low ? 'Running low' : (zero ? 'None at one depot' : 'OK');
+      v['bg'+i] = low ? '#FEE2E2' : (zero ? '#FEF3C7' : '#DCFCE7');
+      v['fg'+i] = low ? '#991B1B' : (zero ? '#92400E' : '#166534');
+    });
+    const depots = ['Naas','Portlaoise','Finglas'];
+    const moves = this.state.added.map((a) => ({ when: 'Just now', what: 'Stock in – ' + names[a.t] + ', ' + depots[a.d] + ' depot', qty: '+100', col: '#166534' })).concat([
+      { when: 'Today 09:12', what: 'Delivered – CU 1334647 Ballymore GAA · 2 × Wood 10m Medium (driver: Mark R.)', qty: '−2', col: '#B91C1C' },
+      { when: 'Today 08:40', what: 'Delivered – CU 1352274 Donadea · 3 × Wood 9m Light (driver: Mark R.)', qty: '−3', col: '#B91C1C' },
+      { when: 'Mon 14 Dec', what: 'Used on fault – CU 1349001 Skerries · 1 × Wood 10m Light from Finglas (crew brought it)', qty: '−1', col: '#B91C1C' },
+      { when: 'Mon 14 Dec', what: 'Stock in – Wood 9m Light, Naas depot', qty: '+50', col: '#166534' }
+    ]);
+    return { ...v, totalPoles: total, moves, toBook: 7, showIn: this.state.showIn,
+      openIn: () => this.setState({ showIn: true }), closeIn: () => this.setState({ showIn: false }),
+      setType: (e) => this.setState({ type: +e.target.value }), setDepot: (e) => this.setState({ depot: +e.target.value }),
+      addIn: () => { const s = this.state.stock.map((r) => r.slice()); s[this.state.type][this.state.depot] += 100;
+        this.setState({ stock: s, showIn: false, added: [{ t: this.state.type, d: this.state.depot }].concat(this.state.added) }); } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allocate and deliver</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F4F3F1;color:#1F2430}
+a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#fff;font-size:15px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:700}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5B6170;text-align:left;padding:10px 14px;border-bottom:1px solid #E6E3DF;font-weight:700}
+.t td{padding:12px 14px;border-bottom:1px solid #EFECE8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:none}
+.t tbody th{text-transform:none;letter-spacing:0;color:#1F2430;font-weight:600;font-size:15px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh">
+<nav class="nav" aria-label="Main" style="flex:1 1 220px;max-width:250px;background:#E31B23;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="background:#fff;padding:22px 18px 26px"><div style="color:#C8102E;font-family:Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.01em">MARTIN FARRELL</div><div style="color:#C8102E;font-size:10px;letter-spacing:.14em;font-weight:700;margin-left:30px">CIVIL CONTRACTING LTD.</div></div>
+<div style="padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MAIN</div>
+<a href="Main.dc.html">Dashboard</a>
+<a href="Allocate.dc.html">Jobs</a>
+<a href="Allocate.dc.html">Planner</a>
+<a href="Main.dc.html">Entries</a>
+<a href="Main.dc.html">Weekly Dockets</a>
+<a href="Main.dc.html">Reports</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MATERIALS <span style="font-size:10px;background:#fff;color:#E31B23;border-radius:6px;padding:1px 6px;font-weight:700;letter-spacing:0">NEW</span></div>
+<a href="Main.dc.html">Stock</a>
+<a class="on" href="Allocate.dc.html">Allocate &amp; deliver</a>
+<a href="Esb.dc.html">Book out with ESB</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MANAGE</div>
+<a href="Main.dc.html">Employees</a>
+<a href="Main.dc.html">Settings</a>
+</div></nav>
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;max-width:1100px">
+<div><div style="font-size:14px;color:#5B6170">CU 1334647 · Ballymore GAA, Co. Kildare</div><h1 style="margin:4px 0 0;font-size:30px;font-weight:800">Allocate poles &amp; book delivery</h1></div>
+
+<section aria-label="Materials for this CU" style="background:#fff;border-radius:12px;overflow:hidden">
+<div style="background:#A3191F;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0;font-size:19px">Materials on this CU</h2><span style="font-size:14px;opacity:.9">ESB design vs what's actually happened</span></div>
+<div style="overflow-x:auto;padding:4px 8px">
+<table class="t" style="min-width:760px">
+<thead><tr><th scope="col" style="width:24%">Item</th><th scope="col" style="width:12%;text-align:right">ESB design</th><th scope="col" style="width:16%">Allocate from</th><th scope="col" style="width:12%;text-align:right">Allocated</th><th scope="col" style="width:12%;text-align:right">Delivered</th><th scope="col" style="width:12%;text-align:right">Used</th><th scope="col" style="width:12%;text-align:right">Booked out</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">1212219 · Wood pole creosoted 20kV 10M × 18CM</th><td style="text-align:right">5</td><td>Naas</td><td style="text-align:right;font-weight:700">5</td><td style="text-align:right">5</td><td style="text-align:right">6</td><td style="text-align:right;color:#B91C1C;font-weight:700">4 of 6</td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Wood 11m Medium</th><td style="text-align:right">0</td><td>Naas</td><td style="text-align:right;font-weight:700">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">–</td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Stays</th><td style="text-align:right">4</td><td>Crew stock</td><td style="text-align:right;font-weight:700">4</td><td style="text-align:right">4</td><td style="text-align:right">5 <span style="font-size:12px;color:#92400E;font-weight:700">+1 extra</span></td><td style="text-align:right;color:#B91C1C;font-weight:700">4 of 5</td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px;border-bottom:1px solid #EFECE8">Earths</th><td style="text-align:right">2</td><td>Crew stock</td><td style="text-align:right;font-weight:700">2</td><td style="text-align:right">–</td><td style="text-align:right">2</td><td style="text-align:right;color:#166534;font-weight:700">2 of 2</td></tr>
+<tr><th scope="row" style="text-align:left;padding:12px 14px">1111014 · Conductor 25mm² HD Cu bare</th><td style="text-align:right">–</td><td>Jeep</td><td style="text-align:right">–</td><td style="text-align:right">–</td><td style="text-align:right">85 m</td><td style="text-align:right;color:#B91C1C;font-weight:700">0 of 85 m</td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding:12px 20px 16px;font-size:14px;color:#5B6170;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><span>Used figures come from the crew's sign-off. Anything used but not yet booked out is red.</span><a href="Esb.dc.html" style="font-weight:700">Book out with ESB →</a></div>
+</section>
+
+<section aria-label="Book a delivery" style="background:#fff;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:19px">Book a pole delivery</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Day<select style="padding:10px 12px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif;background:#fff"><option>Wed 16 Dec</option><option>Thu 17 Dec</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Driver<select style="padding:10px 12px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif;background:#fff"><option>Mark R.</option><option>Gary N.</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">From depot<select style="padding:10px 12px;border-radius:8px;border:1px solid #D9D4CE;font:500 15px 'Source Sans 3',sans-serif;background:#fff"><option>Naas</option><option>Portlaoise</option><option>Finglas</option></select></label>
+</div>
+<div style="font-size:14px;font-weight:700">Drops on this run</div>
+<sc-for list="{{drops}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px;border:1px solid #EFECE8;border-radius:10px">
+<span style="width:28px;height:28px;border-radius:50%;background:#A3191F;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px">{{d.n}}</span>
+<div style="flex:1 1 260px;min-width:0"><div style="font-size:16px;font-weight:700">CU {{d.cu}} · {{d.addr}}</div><div style="font-size:14px;color:#5B6170">{{d.poles}}</div></div>
+<span style="font-size:13px;color:#5B6170">Pin linked ✓</span>
+</div>
+</sc-for>
+<div style="display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap">
+<span style="font-size:14px;color:#166534;font-weight:700">{{bookedMsg}}</span>
+<button type="button" onClick="{{book}}" style="padding:11px 18px;border-radius:8px;border:none;background:{{bBg}};color:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">{{bLabel}}</button>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { booked: false }; }
+  renderVals() {
+    const drops = [
+      { n: 1, cu: '1334647', addr: 'Ballymore GAA', poles: '1 × Wood 10m Medium (extra pole for return visit)' },
+      { n: 2, cu: '1352274', addr: 'Donadea', poles: '3 × Wood 9m Light · 1 × Wood 10m Light' },
+      { n: 3, cu: '1351120', addr: 'Boley', poles: '2 × Wood 10m Medium' }
+    ];
+    const b = this.state.booked;
+    return { drops, bookedMsg: b ? 'On the planner and sent to Mark R.’s phone' : '',
+      bBg: b ? '#16A34A' : '#A3191F', bLabel: b ? 'Booked ✓' : 'Book delivery (7 poles)', book: () => this.setState({ booked: true }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Driver deliveries</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#1F2430;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:920px;background:#F4F3F1;color:#1F2430;display:flex;flex-direction:column;overflow:hidden">
+<header style="background:#B71C1C;color:#fff;padding:20px 16px 20px">
+<sc-if value="{{inDetail}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{back}}" style="border:none;background:none;color:#fff;font:600 14px Inter,sans-serif;padding:0;cursor:pointer">‹ All drops</button></sc-if>
+<div style="font-size:13px;opacity:.85;margin-top:6px">Wed 16 Dec · Naas depot · Mark R.</div>
+<h1 style="margin:2px 0 0;font-size:24px;font-weight:800">{{heading}}</h1>
+</header>
+<div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+<sc-if value="{{inList}}" hint-placeholder-val="{{true}}">
+<div style="font-size:14px;color:#5B6170">{{progress}}</div>
+<sc-for list="{{drops}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.open}}" style="display:flex;gap:12px;align-items:center;width:100%;padding:16px;border-radius:16px;border:none;background:#fff;text-align:left;cursor:pointer;font-family:Inter,sans-serif;color:#1F2430;opacity:{{d.op}}">
+<span style="width:34px;height:34px;border-radius:50%;background:{{d.dotBg}};color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">{{d.mark}}</span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;color:#5B6170">CU {{d.cu}}</span><span style="display:block;font-size:17px;font-weight:700">{{d.addr}}</span><span style="display:block;font-size:14px;color:#5B6170">{{d.poles}}</span></span>
+<span aria-hidden="true" style="color:#9CA3AF;font-size:20px">›</span>
+</button>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{inDetail}}" hint-placeholder-val="{{false}}">
+<section style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="height:120px;border-radius:12px;background:#E8F0E9;position:relative;overflow:hidden" aria-hidden="true"><div style="position:absolute;left:0;right:0;top:56px;height:6px;background:#fff"></div><div style="position:absolute;left:46%;top:30px;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#B71C1C"></div></div>
+<a href="https://maps.google.com/?q=53.1712,-6.6158" style="text-align:center;padding:14px;border-radius:12px;background:#B71C1C;color:#fff;font-weight:700;font-size:15px">Directions in Google Maps</a>
+<div style="font-size:13px;color:#5B6170">Can't get onto site? Drop nearby. The photo's location is saved, so the crew can find the poles.</div>
+</section>
+<section style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:15px;font-weight:700">Poles on this drop</div>
+<sc-for list="{{cur.lines}}" as="l" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;font-size:15px;padding:6px 0;border-bottom:1px solid #EFECE8"><span>{{l.t}}</span><span style="color:#5B6170;font-size:13px">{{l.ids}}</span></div></sc-for>
+</section>
+<section style="background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:15px;font-weight:700">Photo of the drop</div>
+<button type="button" onClick="{{snap}}" style="height:150px;border-radius:12px;border:2px dashed {{phB}};background:{{phBg}};color:{{phFg}};font:700 15px Inter,sans-serif;cursor:pointer">{{phLabel}}</button>
+<button type="button" onClick="{{deliver}}" style="padding:16px;border-radius:12px;border:none;background:{{dBg}};color:#fff;font:800 17px Inter,sans-serif;cursor:pointer">{{dLabel}}</button>
+</section>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { open: null, done: {}, photo: false }; }
+  renderVals() {
+    const D = [
+      { cu: '1334647', addr: 'Ballymore GAA', poles: '1 pole', lines: [{ t: 'Wood 10m Medium × 1', ids: '10M-2236' }] },
+      { cu: '1352274', addr: 'Donadea', poles: '4 poles', lines: [{ t: 'Wood 9m Light × 3', ids: '9L-1180–1182' }, { t: 'Wood 10m Light × 1', ids: '10L-0910' }] },
+      { cu: '1351120', addr: 'Boley', poles: '2 poles', lines: [{ t: 'Wood 10m Medium × 2', ids: '10M-2240, 2241' }] }
+    ];
+    const done = this.state.done;
+    const drops = D.map((d, i) => { const ok = !!done[d.cu];
+      return { ...d, mark: ok ? '✓' : String(i + 1), dotBg: ok ? '#16A34A' : '#B71C1C', op: ok ? 0.6 : 1,
+        open: () => this.setState({ open: d.cu, photo: false }) }; });
+    const cur = D.find((d) => d.cu === this.state.open) || D[0];
+    const n = Object.keys(done).length;
+    const inDetail = !!this.state.open, ph = this.state.photo;
+    return { drops, cur, inDetail, inList: !inDetail,
+      heading: inDetail ? cur.addr : 'My deliveries', progress: n + ' of 3 delivered',
+      back: () => this.setState({ open: null }),
+      snap: () => this.setState({ photo: true }),
+      phLabel: ph ? 'Photo added ✓ · location saved' : '+ Take photo', phB: ph ? '#16A34A' : '#E0A3A3', phBg: ph ? '#F0FDF4' : '#FDF6F6', phFg: ph ? '#166534' : '#B71C1C',
+      dBg: ph ? '#16A34A' : '#C9C5C0', dLabel: ph ? 'Delivered' : 'Take a photo to confirm',
+      deliver: () => { if (ph) this.setState({ done: { ...done, [cur.cu]: true }, open: null, photo: false }); } };
+  }
+}
+</script>
+</body>
+</html>

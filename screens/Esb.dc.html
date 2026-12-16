@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book out with ESB</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F4F3F1;color:#1F2430}
+a{color:#B91C1C;text-decoration:none}a:hover{color:#8F1515}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#fff;font-size:15px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a.on{background:rgba(255,255,255,.22);color:#fff;font-weight:700}
+.slip{border-collapse:separate;border-spacing:0;width:100%;font-family:Arial,Helvetica,sans-serif;color:#111}
+.slip th,.slip td{border-right:1px solid #333;border-bottom:1px solid #333;padding:4px 6px;font-size:12px;text-align:left;vertical-align:top}
+.slip th{font-weight:400}
+.slip tr>*:first-child{border-left:1px solid #333}
+.slip thead tr:first-child>*{border-top:1px solid #333}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh">
+<nav class="nav" aria-label="Main" style="flex:1 1 220px;max-width:250px;background:#E31B23;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="background:#fff;padding:22px 18px 26px"><div style="color:#C8102E;font-family:Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.01em">MARTIN FARRELL</div><div style="color:#C8102E;font-size:10px;letter-spacing:.14em;font-weight:700;margin-left:30px">CIVIL CONTRACTING LTD.</div></div>
+<div style="padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MAIN</div>
+<a href="Main.dc.html">Dashboard</a>
+<a href="Allocate.dc.html">Jobs</a>
+<a href="Allocate.dc.html">Planner</a>
+<a href="Main.dc.html">Entries</a>
+<a href="Main.dc.html">Weekly Dockets</a>
+<a href="Main.dc.html">Reports</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MATERIALS <span style="font-size:10px;background:#fff;color:#E31B23;border-radius:6px;padding:1px 6px;font-weight:700;letter-spacing:0">NEW</span></div>
+<a href="Main.dc.html">Stock</a>
+<a href="Allocate.dc.html">Allocate &amp; deliver</a>
+<a class="on" href="Esb.dc.html">Book out with ESB</a>
+<div style="color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;padding:14px 14px 6px">MANAGE</div>
+<a href="Main.dc.html">Employees</a>
+<a href="Main.dc.html">Settings</a>
+</div></nav>
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;max-width:1160px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:flex-end">
+<div><div style="font-size:14px;color:#5B6170">Weekly · ESB only release more stock once the last lot is booked out</div><h1 style="margin:4px 0 0;font-size:30px;font-weight:800">Book out with ESB</h1></div>
+<div style="font-size:14px;color:#5B6170;max-width:420px">Page 2 of the Material Issue Slip (store <b>P40 Martin Farrell Civils</b>) is filled in from deliveries and crew sign-offs. Check it, then download and email.</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+<section aria-label="Waiting to book out" style="flex:0 1 300px;min-width:260px;background:#fff;border-radius:12px;overflow:hidden">
+<div style="background:#A3191F;color:#fff;padding:14px 18px"><h2 style="margin:0;font-size:18px">Not yet booked out ({{waiting}})</h2></div>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{q.pick}}" style="display:flex;width:100%;gap:10px;align-items:flex-start;padding:14px 16px;border:none;border-bottom:1px solid #EFECE8;border-left:4px solid {{q.edge}};background:{{q.bg}};text-align:left;cursor:pointer;font-family:'Source Sans 3',sans-serif;color:#1F2430">
+<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:700">CU {{q.cu}}</span><span style="display:block;font-size:14px;color:#3F4451">{{q.addr}}</span><span style="display:block;font-size:13px;color:{{q.ageCol}};font-weight:600;margin-top:2px">{{q.age}}</span></span>
+<span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:{{q.tagBg}};color:{{q.tagFg}};white-space:nowrap">{{q.tag}}</span>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Material issue slip page 2" style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:26px 28px;display:flex;flex-direction:column;gap:14px;font-family:Arial,Helvetica,sans-serif;color:#111">
+<div style="font-size:12px;color:#5B6170">[ESB Networks header]</div>
+<div style="border:1px solid #333">
+<div style="text-align:center;font-size:18px;font-weight:700;padding:6px;border-bottom:1px solid #333">Material Issue Slip</div>
+<div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px"><span>Print date &nbsp;&nbsp; {{s.print}}</span><span>Page &nbsp; 2 &nbsp; of &nbsp; 2</span></div>
+</div>
+<table class="slip">
+<thead><tr><th scope="col" style="width:22%;font-weight:700">WBS No.</th><th scope="col" style="width:52%;font-weight:700">Project name / Service Description</th><th scope="col" style="width:26%;font-weight:700">CU Work Order</th></tr></thead>
+<tbody>
+<tr><td>{{s.wbs}}</td><td>{{s.project}}</td><td>{{s.cu}}</td></tr>
+<tr><td style="font-weight:700">Location of work</td><td>{{s.loc}}</td><td><br></td></tr>
+<tr><td style="font-weight:700">Store</td><td style="font-weight:700">Store description · Work centre</td><td style="font-weight:700">Work Centre Description</td></tr>
+<tr><td>P40</td><td>Martin Farrell Civils · W253</td><td>SE CS UG1 Naas</td></tr>
+<tr><td style="font-weight:700">Reservation No</td><td>{{s.res}}</td><td><br></td></tr>
+</tbody>
+</table>
+<table class="slip">
+<thead><tr><th scope="col" style="width:12%">Material Code</th><th scope="col" style="width:40%">Description</th><th scope="col" style="width:8%">Remaining Q</th><th scope="col" style="width:7%">Unit</th><th scope="col" style="width:9%;background:#FEF3C7">Act. Ut.</th><th scope="col" style="width:8%;background:#FEF3C7">Return</th><th scope="col" style="width:8%">Oper.</th><th scope="col" style="width:8%">Type Total</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:700">Bundled Operation</td><td>0002 &nbsp; Poling</td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr>
+<tr><td>1111014</td><td>CONDUCTOR 25MM2 HD CU OH BARE STRANDED</td><td>{{s.cRem}}</td><td>M</td><td style="background:#FFFBEB;font-weight:700">{{s.cAct}}</td><td style="background:#FFFBEB">{{s.cRet}}</td><td>0330</td><td><br></td></tr>
+<tr><td>1212219</td><td>WOOD POLE CREOSOTED 20kV 10M X 18CM</td><td>{{s.pRem}}</td><td>EA</td><td style="background:#FFFBEB;font-weight:700">{{s.pAct}}</td><td style="background:#FFFBEB">{{s.pRet}}</td><td>0323</td><td><br></td></tr>
+</tbody>
+</table>
+<table class="slip">
+<thead><tr><th scope="col" style="width:12%;font-weight:700">Additional Items</th><th scope="col" style="width:40%"><br></th><th scope="col" style="width:8%"><br></th><th scope="col" style="width:7%"><br></th><th scope="col" style="width:9%"><br></th><th scope="col" style="width:8%"><br></th><th scope="col" style="width:8%"><br></th><th scope="col" style="width:8%"><br></th></tr></thead>
+<tbody>
+<tr><td>Material Code</td><td>Description</td><td>Remaining Q</td><td>Unit</td><td style="background:#FEF3C7">Act. Unt.</td><td>Return</td><td>Oper.</td><td>Type Total</td></tr>
+<tr><td style="background:#FFFBEB">{{s.xCode}}</td><td style="background:#FFFBEB">{{s.xDesc}}</td><td><br></td><td style="background:#FFFBEB">{{s.xUnit}}</td><td style="background:#FFFBEB;font-weight:700">{{s.xAct}}</td><td><br></td><td><br></td><td><br></td></tr>
+<tr><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr>
+<tr><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td><td><br></td></tr>
+</tbody>
+</table>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;margin-top:10px">
+<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end"><span style="flex:1 1 260px;display:flex;gap:10px;align-items:flex-end">Signature <span style="flex:1;border-bottom:1px solid #333;color:#5B6170;font-size:12px;padding-bottom:2px">[signed in app by office]</span></span><span style="display:flex;gap:10px;align-items:flex-end">Date <span style="border-bottom:1px solid #333;min-width:110px;padding-bottom:2px">{{s.date}}</span></span></div>
+<div style="display:flex;gap:10px;align-items:flex-end">Comments <span style="flex:1;border-bottom:1px solid #333;padding-bottom:2px;min-height:16px">{{s.comment}}</span></div>
+</div>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#3F4451;align-items:center">
+<span style="display:flex;gap:6px;align-items:center"><span style="width:14px;height:14px;background:#FEF3C7;border:1px solid #E5C77A"></span>Filled in by the app from deliveries and crew sign-offs</span>
+<span>Everything else comes from the ESB slip uploaded with the job</span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
+<span style="font-size:14px;font-weight:700;color:#166534">{{sentMsg}}</span>
+<button type="button" style="padding:11px 16px;border-radius:8px;border:1px solid #D9D4CE;background:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">Edit quantities</button>
+<button type="button" style="padding:11px 16px;border-radius:8px;border:1px solid #D9D4CE;background:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">Download PDF to email</button>
+<button type="button" onClick="{{markSent}}" style="padding:11px 16px;border-radius:8px;border:none;background:#A3191F;color:#fff;font:700 15px 'Source Sans 3',sans-serif;cursor:pointer">Mark as sent to ESB</button>
+</div>
+</section>
+</div>
+
+<section aria-label="Sent to ESB" style="background:#fff;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:18px">Sent to ESB – record for queries</h2>
+<div style="font-size:14px;color:#5B6170">When ESB say poles are missing, search here by CU, reservation number or date instead of going through paper files.</div>
+<sc-for list="{{sent}}" as="x" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:15px;padding:8px 0;border-bottom:1px solid #EFECE8"><span style="flex:0 0 110px;color:#5B6170">{{x.when}}</span><span style="flex:1 1 300px">CU {{x.cu}} · Res. {{x.res}} · {{x.what}}</span><span style="color:#166534;font-weight:700">Sent ✓</span></div>
+</sc-for>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: '1334647', done: [] }; }
+  renderVals() {
+    const Q = [
+      { cu: '1334647', addr: 'Ballymore GAA', age: 'Poled 14 Oct – 9 weeks ago', old: true, print: '02/10/2026  09:14:05', wbs: 'W-G2-2026-11', project: '5000541122 BALLYMORE GAA', loc: 'BALLYMORE EUSTACE', res: '7261904',
+        cRem: 60, cAct: 85, cRet: '', pRem: 5, pAct: 6, pRet: '', xCode: '[code]', xDesc: 'STAY – extra, added on site 15/12', xUnit: 'EA', xAct: 1, date: '16/12/2026', comment: '1 extra pole and 1 extra stay used over 3 visits' },
+      { cu: '1352274', addr: 'Donadea', age: 'Delivered today', old: false, print: '28/11/2026  14:02:41', wbs: 'W-G2-2026-14', project: '5000548810 DONADEA NEW SERVICE', loc: 'DONADEA', res: '7270015',
+        cRem: 40, cAct: 40, cRet: '', pRem: 4, pAct: 4, pRet: '', xCode: '', xDesc: '', xUnit: '', xAct: '', date: '16/12/2026', comment: '' },
+      { cu: '1349001', addr: 'Skerries (fault)', age: 'Fault job · 14 Dec', old: false, print: '14/12/2026  07:31:10', wbs: 'W-G2-2026-15', project: '5000550033 FAULT SKERRIES', loc: 'SKERRIES', res: '7271288',
+        cRem: 30, cAct: 30, cRet: '', pRem: 1, pAct: 1, pRet: '', xCode: '', xDesc: '', xUnit: '', xAct: '', date: '16/12/2026', comment: 'Pole from Finglas depot, brought on digger' },
+      { cu: '1351120', addr: 'Boley', age: 'Poled 9 Dec', old: false, print: '20/11/2026  11:48:22', wbs: 'W-G2-2026-13', project: '5000546217 BOLEY UPGRADE', loc: 'BOLEY', res: '7268340',
+        cRem: 60, cAct: 60, cRet: '', pRem: 3, pAct: 2, pRet: 1, xCode: '', xDesc: '', xUnit: '', xAct: '', date: '16/12/2026', comment: '1 pole returned to Naas yard' }
+    ];
+    const done = this.state.done;
+    const left = Q.filter((q) => !done.includes(q.cu));
+    const selCu = left.find((q) => q.cu === this.state.sel) ? this.state.sel : (left[0] ? left[0].cu : null);
+    const queue = left.map((q) => { const on = q.cu === selCu;
+      return { ...q, bg: on ? '#FDF6F6' : '#fff', edge: on ? '#A3191F' : 'transparent', ageCol: q.old ? '#B91C1C' : '#5B6170',
+        tag: q.old ? 'Overdue' : 'To book', tagBg: q.old ? '#FEE2E2' : '#FEF3C7', tagFg: q.old ? '#991B1B' : '#92400E',
+        pick: () => this.setState({ sel: q.cu }) }; });
+    const blank = { cu: '–', print: '', wbs: '', project: 'All booked out', loc: '', res: '', cRem: '', cAct: '', cRet: '', pRem: '', pAct: '', pRet: '', xCode: '', xDesc: '', xUnit: '', xAct: '', date: '', comment: '' };
+    const s = Q.find((q) => q.cu === selCu) || blank;
+    const sent = Q.filter((q) => done.includes(q.cu)).map((q) => ({ when: 'Today', cu: q.cu, res: q.res, what: q.pAct + ' poles, ' + q.cAct + ' m conductor' })).concat([
+      { when: '8 Dec', cu: '1348806', res: '7266102', what: '3 poles, 45 m conductor' },
+      { when: '8 Dec', cu: '1350418', res: '7267719', what: '2 poles, 30 m conductor' }
+    ]);
+    return { queue, waiting: left.length, s, sent, sentMsg: done.length ? done.length + ' sent today' : '',
+      markSent: () => { if (selCu) this.setState({ done: done.concat([selCu]) }); } };
+  }
+}
+</script>
+</body>
+</html>
