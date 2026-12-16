@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Farrell app – Materials & stock</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F4F3F1;color:#1F2430}
+header{background:#E31B23;color:#fff;padding:28px 24px}
+.brand{display:inline-block;background:#fff;border-radius:10px;padding:10px 16px;color:#C8102E}
+.brand b{display:block;font-family:Georgia,serif;font-size:22px}
+.brand span{font-size:10px;letter-spacing:.14em;font-weight:700}
+h1{margin:16px 0 4px;font-size:30px}
+main{max-width:1100px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:24px}
+section{background:#fff;border-radius:14px;padding:20px 22px}
+h2{margin:0 0 4px;font-size:22px}
+.sub{color:#5B6170;font-size:15px;margin-bottom:14px}
+h3{font-size:13px;letter-spacing:.08em;color:#5B6170;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+a.card{display:block;border:1px solid #E6E3DF;border-radius:10px;padding:12px 14px;text-decoration:none;color:#1F2430}
+a.card:hover{border-color:#A3191F;background:#FDF6F6}
+a.card b{display:block;font-size:16px}
+a.card span{font-size:14px;color:#5B6170}
+.note{font-size:14px;color:#5B6170}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.big{display:flex;flex-direction:column;gap:6px;padding:26px 24px;border-radius:14px;background:#A3191F;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(163,25,31,.2)}
+a.big.alt{background:#1F2430;box-shadow:0 6px 18px rgba(31,36,48,.2)}
+a.big b{font-size:26px}a.big span{font-size:15px;opacity:.9}
+a.big:hover{transform:translateY(-1px)}
+.panel{display:none}.panel:target{display:block}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>MARTIN FARRELL</b><span>CIVIL CONTRACTING LTD.</span></div><h1>Materials &amp; stock</h1><div>Clickable mock-ups for review · sample data only · prepared by DMC Consultancy</div></header>
+<main>
+<section>
+<h2>Materials &amp; stock</h2>
+<div class="sub">Pole and copper stock by depot, deliveries, and booking materials out with ESB.</div>
+<div class="pick">
+<a class="big" href="#backend"><b>Backend</b><span>Office system on a computer</span></a>
+<a class="big alt" href="#phone"><b>Phone app</b><span>Drivers and crews on their phones</span></a>
+</div>
+</section>
+<section id="backend" class="panel"><h2>Backend</h2><div class="sub">Office screens – best viewed on a computer.</div><div class="grid"><a class="card" href="screens/Main.dc.html"><b>Stock by depot</b><span>Live stock, record stock in</span></a><a class="card" href="screens/Allocate.dc.html"><b>Allocate &amp; deliver</b><span>Materials per CU, book delivery</span></a><a class="card" href="screens/Esb.dc.html"><b>Book out with ESB</b><span>Material issue slip page 2</span></a></div></section>
+<section id="phone" class="panel"><h2>Phone app</h2><div class="sub">What the crew see on their phone. Open this link on a phone for the real feel.</div><div class="grid"><a class="card" href="screens/Driver.dc.html"><b>Driver deliveries</b><span>Drops, photo, Delivered</span></a><a class="card" href="screens/CrewMat.dc.html"><b>Materials used</b><span>Poles, copper, extras at sign-off</span></a></div></section>
+<p class="note">All names, CU numbers and figures are made up for illustration. Jobs &amp; timesheets and Health &amp; Safety are separate prototypes.</p>
+</main>
+</body>
+</html>
