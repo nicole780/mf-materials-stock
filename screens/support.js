@@ -5,6 +5,29 @@
   DCLogic.prototype.setState = function (patch) { Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch); schedule(); };
   DCLogic.prototype.forceUpdate = function () { schedule(); };
 
+
+  // Responsive layout for iPad and phone (standalone site only)
+  (function(){var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1';if(!document.querySelector('meta[name=viewport]'))document.head.appendChild(m);
+  var s=document.createElement('style');s.textContent=[
+  '@media (max-width:1024px){main table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}',
+  '@media (max-width:900px){',
+  ' nav.nav{flex:1 1 100% !important;max-width:none !important;flex-direction:row !important;align-items:center;overflow-x:auto;position:sticky;top:0;z-index:30;-webkit-overflow-scrolling:touch}',
+  ' nav.nav>div:first-child{padding:8px 12px !important;flex:none}',
+  ' nav.nav>div:first-child>div:first-child{font-size:15px !important}',
+  ' nav.nav>div:first-child>div:last-child{margin-left:0 !important;font-size:8px !important}',
+  ' nav.nav>div:nth-child(2){flex-direction:row !important;flex-wrap:nowrap !important;padding:6px 8px !important;gap:2px !important}',
+  ' nav.nav>div:nth-child(2)>div{display:none !important}',
+  ' nav.nav a{white-space:nowrap;padding:8px 10px !important;font-size:14px !important}',
+  ' main{padding:16px !important;max-width:none !important}',
+  '}',
+  '@media (max-width:640px){',
+  ' main h1{font-size:24px !important}',
+  ' main [style*="grid-template-columns:repeat(3"],main [style*="grid-template-columns:repeat(4"],main [style*="grid-template-columns:repeat(5"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}',
+  ' main [style*="grid-template-columns:minmax(0,"],main [style*="grid-template-columns:76px"],main [style*="grid-template-columns:120px"]{min-width:600px}',
+  ' main section,main>div{overflow-x:auto;-webkit-overflow-scrolling:touch}',
+  ' main [style*="padding:34px 36px"],main [style*="padding:26px 36px"],main [style*="padding:18px 36px"]{padding-left:18px !important;padding-right:18px !important}',
+  '}'].join('\n');document.head.appendChild(s);})();
+
   var tpl, root, comp, pending = false;
 
   function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; render(); }); }
